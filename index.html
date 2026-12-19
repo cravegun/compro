@@ -814,17 +814,17 @@
         const defaultPortfolioData = [
             {
                 id: 1,
-                category: 'it',
-                categoryLabel: 'IT Project',
+                category: 'infrastructure',
+                categoryLabel: 'Pembangunan infrastruktur',
                 badgeClass: 'bg-[#6CB6D6]/20 text-[#3282A6]',
                 gradient: 'from-[#6CB6D6]/25 via-[#F8FAFC] to-white',
-                icon: 'smartphone',
-                title: 'Aplikasi Mobile Fintech DanaKilat',
-                client: 'PT DanaKilat Finansial Indonesia',
-                metric: '+68% Transaksi Aktif & Rating 4.8★',
-                challenge: 'Aplikasi lama mengalami performa lambat saat jam sibuk dan tingkat drop-off pengguna tinggi pada proses verifikasi KYC.',
-                solution: 'Membangun ulang aplikasi menggunakan Flutter dengan arsitektur microservices serta menyederhanakan alur e-KYC menjadi kurang dari 2 menit.',
-                tags: ['Flutter', 'Node.js', 'AWS Cloud', 'UI/UX Redesign', 'Biometric Auth'],
+                icon: 'lightbulb',
+                title: 'Pemasangan lampu penerangan utnuk pool kendaraan Qbig Area Tangerang Selatan',
+                client: 'PT. Xanhsm green and smart mobility Indonesia',
+                metric: 'Zero Blind Spot CCTV & Visibilitas Malam 99.8%',
+                challenge: 'Area pool kendaraan di Qbig Area Tangerang Selatan membutuhkan keamanan optimal saat parkir malam hari, dengan risiko bayangan gelap dan blind spot pada kamera pengawas CCTV akibat jarak tiang serta sudut sorot yang belum merata.',
+                solution: 'Melakukan kalkulasi fotometrik (lux level & beam angle) secara cermat untuk penempatan lampu penerangan berdaya tinggi dan hemat energi, sehingga menghasilkan pencahayaan maksimal yang merata tanpa blind spot pada area pengawasan CCTV terutama di malam hari.',
+                tags: ['Perhitungan Fotometrik', 'LED Pool Lighting', 'CCTV Night Visibility', 'Anti-Glare Optics', 'Qbig Tangsel'],
                 deliveredBy: 'PT. Adifa Mitra Kreasi'
             },
             {
@@ -980,7 +980,59 @@
                 challenge: 'Koneksi antar gedung pabrik dan gudang sering mengalami gangguan saat transfer data besar dan operasional shift malam.',
                 solution: 'Merancang dan membangun jaringan fiber optik backbone, ruang server berstandar keamanan, serta sistem monitoring infrastruktur terpusat.',
                 tags: ['Fiber Optic Backbone', 'Server Room', 'SD-WAN', 'Network Monitoring', 'Redundant Power'],
-                deliveredBy: 'PT. Adifa Mitra Kreasi'
+                deliveredBy: 'PT. Adifa Mitra Kreasi',
+                customVisual: `
+                    <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" class="w-full h-auto block rounded-xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#334155]" role="img" aria-label="Diagram jaringan fiber optik backbone antar pabrik dan gudang menuju Server Room Kawasan Industri Cikunir Prima">
+                        <!-- Grid Lines -->
+                        <line x1="0" y1="55" x2="640" y2="55" stroke="#334155" stroke-width="0.7" opacity="0.6" />
+                        <line x1="0" y1="110" x2="640" y2="110" stroke="#334155" stroke-width="0.7" opacity="0.6" />
+                        <line x1="0" y1="165" x2="640" y2="165" stroke="#334155" stroke-width="0.7" opacity="0.6" />
+
+                        <!-- Fiber Backbone Lines -->
+                        <path d="M 142 96 L 258 96 L 258 112 L 382 112 L 382 96 L 498 96" fill="none" stroke="#6CB6D6" stroke-width="3.5" stroke-dasharray="8 5" />
+                        <circle cx="215" cy="96" r="4.5" fill="#A4CE3A" />
+                        <circle cx="425" cy="96" r="4.5" fill="#E1253E" />
+
+                        <!-- Node 1: Pabrik A -->
+                        <g transform="translate(34, 52)">
+                            <rect x="0" y="0" width="128" height="92" rx="12" fill="#1E293B" stroke="#6CB6D6" stroke-width="1.6" />
+                            <rect x="14" y="14" width="24" height="24" rx="6" fill="#6CB6D6" opacity="0.2" />
+                            <text x="46" y="30" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Pabrik A</text>
+                            <text x="14" y="58" fill="#94A3B8" font-size="10" font-family="Plus Jakarta Sans, sans-serif">Core Switch 10GbE</text>
+                            <text x="14" y="75" fill="#A4CE3A" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Dual Fiber Link</text>
+                        </g>
+
+                        <!-- Node 2: Server Room Utama -->
+                        <g transform="translate(232, 34)">
+                            <rect x="0" y="0" width="176" height="132" rx="14" fill="#0F172A" stroke="#E1253E" stroke-width="2" />
+                            <rect x="16" y="16" width="144" height="24" rx="6" fill="#E1253E" opacity="0.2" />
+                            <text x="88" y="32" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">SERVER ROOM TERPADU</text>
+                            <!-- Server Racks -->
+                            <rect x="24" y="52" width="36" height="62" rx="4" fill="#1E293B" stroke="#6CB6D6" stroke-width="1.2" />
+                            <line x1="30" y1="64" x2="54" y2="64" stroke="#A4CE3A" stroke-width="2.5" />
+                            <line x1="30" y1="76" x2="54" y2="76" stroke="#6CB6D6" stroke-width="2.5" />
+                            <line x1="30" y1="88" x2="54" y2="88" stroke="#A4CE3A" stroke-width="2.5" />
+                            <rect x="70" y="52" width="36" height="62" rx="4" fill="#1E293B" stroke="#6CB6D6" stroke-width="1.2" />
+                            <line x1="76" y1="64" x2="100" y2="64" stroke="#6CB6D6" stroke-width="2.5" />
+                            <line x1="76" y1="76" x2="100" y2="76" stroke="#A4CE3A" stroke-width="2.5" />
+                            <line x1="76" y1="88" x2="100" y2="88" stroke="#E1253E" stroke-width="2.5" />
+                            <rect x="116" y="52" width="36" height="62" rx="4" fill="#1E293B" stroke="#A4CE3A" stroke-width="1.2" />
+                            <text x="134" y="78" text-anchor="middle" fill="#E2E8F0" font-size="8.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">UPS</text>
+                            <text x="134" y="94" text-anchor="middle" fill="#A4CE3A" font-size="8.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">NOC</text>
+                        </g>
+
+                        <!-- Node 3: Gudang & Logistik -->
+                        <g transform="translate(478, 52)">
+                            <rect x="0" y="0" width="128" height="92" rx="12" fill="#1E293B" stroke="#A4CE3A" stroke-width="1.6" />
+                            <text x="14" y="30" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Gudang &amp; WMS</text>
+                            <text x="14" y="58" fill="#94A3B8" font-size="10" font-family="Plus Jakarta Sans, sans-serif">Edge Access + CCTV</text>
+                            <text x="14" y="75" fill="#6CB6D6" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Latensi &lt; 4ms</text>
+                        </g>
+
+                        <!-- Caption -->
+                        <text x="320" y="198" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Kawasan Industri Cikunir Prima • Backbone Fiber Optik &amp; Monitoring Terpusat</text>
+                    </svg>
+                `
             },
             {
                 id: 8,
