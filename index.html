@@ -1,1 +1,1298 @@
-halo dunia
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT. Adifa Mitra Kreasi (ADIFA) — INTEGRATED SYSTEM - ONE SOLUTION | IT & Periklanan</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        adifa: {
+                            crimson: '#E1253E',
+                            red: '#DC2626',
+                            lime: '#A4CE3A',
+                            sky: '#6CB6D6',
+                            charcoal: '#3D3E40',
+                            dark: '#27272A',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 9s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(24px, -30px) scale(1.06)' },
+                            '66%': { transform: 'translate(-18px, 18px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Clean Surface & Brand Cards */
+        .glass-light {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .adifa-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 20px -6px rgba(61, 62, 64, 0.06);
+        }
+        .adifa-card:hover {
+            border-color: #E1253E;
+            box-shadow: 0 14px 32px -10px rgba(225, 37, 62, 0.14);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E1253E;
+        }
+    </style>
+</head>
+<body class="bg-white text-[#3D3E40] font-sans antialiased selection:bg-[#E1253E]/15 selection:text-[#E1253E] overflow-x-hidden">
+
+    <!-- ==================== NAVBAR STICKY ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- ADIFA Brand Logo + Geometric Polygon Mark -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <span class="text-[#3D3E40] font-extrabold text-2xl sm:text-[26px] tracking-tight leading-none">ADIFA</span>
+                    <!-- SVG Logo Mark inspired by ADIFA (Lime Square/Polygon, Crimson Triangle, Sky Triangle) -->
+                    <svg viewBox="0 0 44 44" class="w-9 h-9 shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
+                        <!-- Hijau Lime -->
+                        <polygon points="4,10 18,10 18,24 4,24" fill="#A4CE3A" />
+                        <!-- Merah Crimson Dominan -->
+                        <polygon points="18,24 38,4 38,24" fill="#E1253E" />
+                        <!-- Biru Muda / Sky -->
+                        <polygon points="18,24 28,24 28,38" fill="#6CB6D6" />
+                    </svg>
+                    <div class="hidden sm:flex flex-col border-l border-slate-200 pl-3">
+                        <span class="text-[10px] font-extrabold text-[#3D3E40] tracking-tight leading-tight">PT. Adifa Mitra Kreasi</span>
+                        <span class="text-[9px] font-bold text-[#E1253E] tracking-wider uppercase leading-tight">INTEGRATED SYSTEM - ONE SOLUTION</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6">
+                    <a href="#beranda" class="text-sm font-semibold text-[#3D3E40] hover:text-[#E1253E] transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-semibold text-[#3D3E40] hover:text-[#E1253E] transition-colors">Tentang</a>
+                    <a href="#layanan" class="text-sm font-semibold text-[#3D3E40] hover:text-[#E1253E] transition-colors">Layanan</a>
+                    <a href="#portofolio" class="text-sm font-semibold text-[#3D3E40] hover:text-[#E1253E] transition-colors">Portofolio</a>
+                    <a href="#proses" class="text-sm font-semibold text-[#3D3E40] hover:text-[#E1253E] transition-colors">Proses</a>
+                    <a href="#kontak" class="text-sm font-semibold text-[#3D3E40] hover:text-[#E1253E] transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Desktop CTA & Admin Login Trigger -->
+                <div class="hidden lg:flex items-center gap-2.5">
+                    <a href="#kontak" class="px-5 py-2.5 rounded-xl bg-[#E1253E] hover:bg-[#DC2626] text-white text-sm font-semibold shadow-md shadow-[#E1253E]/25 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>Konsultasi Gratis</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-[#3D3E40] hover:text-[#E1253E] hover:bg-slate-100 transition-colors">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1.5 shadow-xl">
+            <div class="px-4 py-2 text-[11px] font-bold tracking-wider uppercase text-slate-500">PT. Adifa Mitra Kreasi • ADIFA — INTEGRATED SYSTEM - ONE SOLUTION</div>
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#3D3E40] hover:text-[#E1253E] hover:bg-slate-50">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#3D3E40] hover:text-[#E1253E] hover:bg-slate-50">Tentang</a>
+            <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#3D3E40] hover:text-[#E1253E] hover:bg-slate-50">Layanan</a>
+            <a href="#portofolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#3D3E40] hover:text-[#E1253E] hover:bg-slate-50">Portofolio</a>
+            <a href="#proses" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#3D3E40] hover:text-[#E1253E] hover:bg-slate-50">Proses</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#3D3E40] hover:text-[#E1253E] hover:bg-slate-50">Kontak</a>
+            <div class="pt-3">
+                <a href="#kontak" class="mobile-link w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#E1253E] hover:bg-[#DC2626] text-white font-semibold shadow-md">
+                    <span>Konsultasi Gratis</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-b from-[#F8FAFC] via-white to-white overflow-hidden">
+            <!-- Decorative Geometric Shapes (Lime, Crimson, Sky inspired by ADIFA Logo) -->
+            <div class="hidden md:block absolute -top-6 right-[8%] w-56 h-56 bg-[#E1253E]/8 animate-blob pointer-events-none" style="clip-path: polygon(50% 0%, 100% 100%, 0% 100%);"></div>
+            <div class="hidden md:block absolute top-36 left-[4%] w-28 h-28 bg-[#A4CE3A]/15 rounded-2xl rotate-12 animate-float pointer-events-none"></div>
+            <div class="hidden md:block absolute bottom-10 right-[28%] w-36 h-36 bg-[#6CB6D6]/15 animate-blob pointer-events-none" style="clip-path: polygon(0% 0%, 100% 0%, 50% 100%);"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm mb-6">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#A4CE3A]"></span>
+                            <span id="hero-company-badge" class="text-xs font-extrabold text-[#3D3E40] tracking-tight">PT. Adifa Mitra Kreasi</span>
+                            <span class="text-slate-300">•</span>
+                            <span id="hero-tagline-badge" class="text-[11px] font-extrabold tracking-wider uppercase text-[#E1253E]">INTEGRATED SYSTEM - ONE SOLUTION</span>
+                        </div>
+
+                        <h1 id="hero-headline" class="text-4xl sm:text-5xl xl:text-[3.45rem] font-extrabold text-[#3D3E40] tracking-tight leading-[1.15] mb-6">
+                            IT Solution &amp; <span class="text-[#E1253E]">Periklanan</span>
+                        </h1>
+
+                        <p id="hero-description" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                            PT. Adifa Mitra Kreasi (ADIFA) menyatukan rekayasa perangkat lunak (IT) dengan strategi periklanan &amp; kreatif untuk menghadirkan INTEGRATED SYSTEM - ONE SOLUTION—mempercepat operasional bisnis sekaligus meningkatkan performa pemasaran Anda.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#kontak" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#E1253E] hover:bg-[#DC2626] text-white font-semibold text-sm shadow-lg shadow-[#E1253E]/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <span>Mulai Konsultasi</span>
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#portofolio" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-[#3D3E40] font-semibold text-sm border border-slate-300 transition-all flex items-center justify-center gap-2">
+                                <span>Lihat Portofolio</span>
+                                <i data-lucide="folder-kanban" class="w-4 h-4 text-[#E1253E]"></i>
+                            </a>
+                        </div>
+
+                        <!-- Trust Strip -->
+                        <div class="mt-10 pt-7 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-x-7 gap-y-3 text-xs text-slate-500 font-semibold">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#A4CE3A]"></span>
+                                <span>Sistem Terintegrasi (ERP &amp; Web/App)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#E1253E]"></span>
+                                <span>Kampanye Periklanan Berbasis Data</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#6CB6D6]"></span>
+                                <span>Dukungan &amp; SLA Responsif</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Visual: Integrated System & Advertising Performance Dashboard -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="adifa-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#E1253E]">ADIFA Command Overview</span>
+                                    <h2 class="text-base font-extrabold text-[#3D3E40] mt-0.5">Integrasi Sistem &amp; Performa Iklan</h2>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-[#A4CE3A]/20 text-[#698B14] text-[11px] font-bold">Live Sync</span>
+                            </div>
+
+                            <!-- Mini Metrics -->
+                            <div class="grid grid-cols-2 gap-3.5 mb-5">
+                                <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+                                    <div class="text-[11px] font-semibold text-slate-500">System Uptime</div>
+                                    <div class="text-xl font-extrabold text-[#3D3E40] mt-1">99.98%</div>
+                                    <div class="text-[11px] font-bold text-[#698B14] mt-0.5">Cloud &amp; ERP Active</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+                                    <div class="text-[11px] font-semibold text-slate-500">Avg. Campaign ROAS</div>
+                                    <div class="text-xl font-extrabold text-[#E1253E] mt-1">4.4x</div>
+                                    <div class="text-[11px] font-bold text-[#3282A6] mt-0.5">+38% vs Target</div>
+                                </div>
+                            </div>
+
+                            <!-- Visual Growth Bar Chart (SVG) -->
+                            <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 mb-5">
+                                <div class="flex items-center justify-between text-xs font-bold text-[#3D3E40] mb-3">
+                                    <span>Pertumbuhan Konversi &amp; Efisiensi</span>
+                                    <span class="text-[#E1253E]">Q1–Q4</span>
+                                </div>
+                                <svg viewBox="0 0 280 86" class="w-full h-20" aria-label="Grafik Pertumbuhan">
+                                    <line x1="0" y1="80" x2="280" y2="80" stroke="#CBD5E1" stroke-width="1.5" />
+                                    <rect x="20" y="52" width="32" height="28" rx="6" fill="#6CB6D6" />
+                                    <rect x="76" y="40" width="32" height="40" rx="6" fill="#6CB6D6" />
+                                    <rect x="132" y="26" width="32" height="54" rx="6" fill="#A4CE3A" />
+                                    <rect x="188" y="16" width="32" height="64" rx="6" fill="#E1253E" />
+                                    <polyline points="36,48 92,35 148,21 204,11 256,8" fill="none" stroke="#3D3E40" stroke-width="2" stroke-dasharray="4 3" />
+                                    <circle cx="256" cy="8" r="4" fill="#E1253E" />
+                                </svg>
+                            </div>
+
+                            <!-- 3 Core Pillars -->
+                            <div class="grid grid-cols-3 gap-2.5 text-center">
+                                <div class="p-2.5 rounded-xl bg-[#6CB6D6]/12 border border-[#6CB6D6]/25">
+                                    <div class="text-xs font-extrabold text-[#3282A6]">IT System</div>
+                                    <div class="text-[10px] text-slate-600 mt-0.5">Web, App &amp; ERP</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#E1253E]/10 border border-[#E1253E]/20">
+                                    <div class="text-xs font-extrabold text-[#E1253E]">Advertising</div>
+                                    <div class="text-[10px] text-slate-600 mt-0.5">Ads, Brand &amp; OOH</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#A4CE3A]/15 border border-[#A4CE3A]/35">
+                                    <div class="text-xs font-extrabold text-[#698B14]">Infra</div>
+                                    <div class="text-[10px] text-slate-600 mt-0.5">Jaringan &amp; Data</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STATISTIK PENCAPAIAN ==================== -->
+        <section class="py-12 bg-white border-y border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-5 reveal"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TENTANG KAMI ==================== -->
+        <section id="tentang" class="py-20 lg:py-28 bg-[#F8FAFC]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 reveal">
+                        <span class="text-[#E1253E] font-bold text-xs sm:text-sm uppercase tracking-wider">Tentang PT. Adifa Mitra Kreasi</span>
+                        <h2 id="about-title" class="text-3xl sm:text-4xl font-extrabold text-[#3D3E40] mt-2 mb-5 leading-tight">
+                            Satu Mitra Terpadu untuk Sistem IT &amp; Pertumbuhan Merek Anda
+                        </h2>
+                        <p class="text-slate-600 leading-relaxed mb-5">
+                            <strong>PT. Adifa Mitra Kreasi (ADIFA)</strong> lahir dengan visi menjembatani keandalan teknologi informasi, pembangunan infrastruktur, dan daya tarik komunikasi pemasaran. Kami percaya bahwa sistem bisnis yang tangguh dan strategi periklanan yang tepat sasaran harus berjalan selaras.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed mb-8">
+                            Dengan tim multidisiplin yang berpengalaman, kami membantu perusahaan rintisan, UKM berkembang, hingga korporasi besar membangun fondasi digital yang efisien sekaligus memperluas jangkauan pasar secara terukur.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-2xl bg-white border border-slate-200">
+                                <div class="w-9 h-9 rounded-xl bg-[#E1253E]/10 text-[#E1253E] flex items-center justify-center mb-3">
+                                    <i data-lucide="target" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-sm font-extrabold text-[#3D3E40] mb-1.5">Visi Perusahaan</h3>
+                                <p id="about-vision" class="text-xs text-slate-600 leading-relaxed">
+                                    Menjadi penyedia solusi sistem terintegrasi dan periklanan terpercaya yang mendorong daya saing berkelanjutan bagi perusahaan.
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-white border border-slate-200">
+                                <div class="w-9 h-9 rounded-xl bg-[#A4CE3A]/20 text-[#698B14] flex items-center justify-center mb-3">
+                                    <i data-lucide="compass" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-sm font-extrabold text-[#3D3E40] mb-1.5">Misi Perusahaan</h3>
+                                <p id="about-mission" class="text-xs text-slate-600 leading-relaxed">
+                                    Menghadirkan sistem IT yang skalabel serta kampanye periklanan kreatif berbasis data dalam satu solusi terpadu.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 reveal">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="adifa-card rounded-2xl p-6">
+                                <div class="w-11 h-11 rounded-xl bg-[#6CB6D6]/15 text-[#3282A6] flex items-center justify-center mb-4">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[#3D3E40] mb-1.5">Arsitektur Terintegrasi</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Sistem mudah dikembangkan, terhubung antar modul operasional, dan aman digunakan jangka panjang.</p>
+                            </div>
+                            <div class="adifa-card rounded-2xl p-6">
+                                <div class="w-11 h-11 rounded-xl bg-[#E1253E]/10 text-[#E1253E] flex items-center justify-center mb-4">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[#3D3E40] mb-1.5">Fokus Hasil &amp; ROI</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Setiap kampanye iklan dan pengembangan sistem diukur berdasarkan metrik bisnis nyata.</p>
+                            </div>
+                            <div class="adifa-card rounded-2xl p-6">
+                                <div class="w-11 h-11 rounded-xl bg-[#A4CE3A]/20 text-[#698B14] flex items-center justify-center mb-4">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[#3D3E40] mb-1.5">Kolaborasi Transparan</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Komunikasi terbuka, laporan progres berkala, dan dokumentasi jelas di setiap tahapan.</p>
+                            </div>
+                            <div class="adifa-card rounded-2xl p-6">
+                                <div class="w-11 h-11 rounded-xl bg-[#3D3E40]/10 text-[#3D3E40] flex items-center justify-center mb-4">
+                                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[#3D3E40] mb-1.5">Kualitas &amp; Keandalan</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Standar pengerjaan tinggi mulai dari kode, desain kreatif, hingga instalasi infrastruktur lapangan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LAYANAN KAMI ==================== -->
+        <section id="layanan" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                    <div class="max-w-2xl">
+                        <span class="text-[#E1253E] font-bold text-xs sm:text-sm uppercase tracking-wider">Layanan Unggulan</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3D3E40] mt-2">Solusi IT &amp; Periklanan yang Saling Menguatkan</h2>
+                    </div>
+
+                    <!-- Service Filter Tabs -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="tab-all" onclick="switchServiceTab('all')" class="service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-[#3D3E40] transition-all">
+                            Semua Layanan
+                        </button>
+                        <button type="button" id="tab-it" onclick="switchServiceTab('it')" class="service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#E1253E] text-white shadow-md shadow-[#E1253E]/25 transition-all">
+                            Solusi IT
+                        </button>
+                        <button type="button" id="tab-ads" onclick="switchServiceTab('ads')" class="service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-[#3D3E40] transition-all">
+                            Periklanan &amp; Kreatif
+                        </button>
+                    </div>
+                </div>
+
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PORTOFOLIO & STUDI KASUS ==================== -->
+        <section id="portofolio" class="py-20 lg:py-28 bg-[#F8FAFC] border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                    <div class="max-w-2xl">
+                        <span class="text-[#E1253E] font-bold text-xs sm:text-sm uppercase tracking-wider">Portofolio &amp; Studi Kasus</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3D3E40] mt-2">Rekam Jejak Nyata Lintas Sektor</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2">Klik kartu proyek untuk melihat tantangan, solusi ADIFA, teknologi/kanal yang digunakan, serta hasil terukur.</p>
+                    </div>
+
+                    <!-- Portfolio Category Filter -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" data-filter="all" onclick="filterPortfolio('all')" class="portfolio-filter px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#E1253E] text-white transition-all">
+                            Semua Proyek
+                        </button>
+                        <button type="button" data-filter="it" onclick="filterPortfolio('it')" class="portfolio-filter px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-[#3D3E40] hover:border-[#E1253E] transition-all">
+                            IT Project
+                        </button>
+                        <button type="button" data-filter="ads" onclick="filterPortfolio('ads')" class="portfolio-filter px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-[#3D3E40] hover:border-[#E1253E] transition-all">
+                            Periklanan
+                        </button>
+                        <button type="button" data-filter="infrastructure" onclick="filterPortfolio('infrastructure')" class="portfolio-filter px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-[#3D3E40] hover:border-[#E1253E] transition-all">
+                            Pembangunan infrastruktur
+                        </button>
+                    </div>
+                </div>
+
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PROSES KERJA ==================== -->
+        <section id="proses" class="py-20 lg:py-28 bg-white border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                    <span class="text-[#E1253E] font-bold text-xs sm:text-sm uppercase tracking-wider">Alur Kerja Terstruktur</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3D3E40] mt-2">Bagaimana PT. Adifa Mitra Kreasi Menangani Proyek Anda</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                    <div class="adifa-card rounded-2xl p-6 relative">
+                        <span class="text-3xl font-extrabold text-[#E1253E]/20 block mb-3">01</span>
+                        <h3 class="text-base font-bold text-[#3D3E40] mb-2">Discovery &amp; Audit</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pemetaan tujuan bisnis, audit sistem/kampanye berjalan, serta perumusan ruang lingkup dan indikator keberhasilan.</p>
+                    </div>
+                    <div class="adifa-card rounded-2xl p-6 relative">
+                        <span class="text-3xl font-extrabold text-[#6CB6D6]/40 block mb-3">02</span>
+                        <h3 class="text-base font-bold text-[#3D3E40] mb-2">Strategi &amp; Arsitektur</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Penyusunan arsitektur teknis, rencana media/kreatif, atau desain infrastruktur beserta linimasa kerja yang jelas.</p>
+                    </div>
+                    <div class="adifa-card rounded-2xl p-6 relative">
+                        <span class="text-3xl font-extrabold text-[#A4CE3A]/50 block mb-3">03</span>
+                        <h3 class="text-base font-bold text-[#3D3E40] mb-2">Eksekusi &amp; Pengujian</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pengembangan sistem, produksi aset iklan, atau instalasi fisik dengan pengujian menyeluruh dan pembaruan rutin.</p>
+                    </div>
+                    <div class="adifa-card rounded-2xl p-6 relative">
+                        <span class="text-3xl font-extrabold text-[#3D3E40]/20 block mb-3">04</span>
+                        <h3 class="text-base font-bold text-[#3D3E40] mb-2">Peluncuran &amp; Optimasi</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Go-live terkendali, pemantauan performa berkelanjutan, serta optimasi berbasis data untuk hasil maksimal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONI KLIEN ==================== -->
+        <section class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                    <span class="text-[#E1253E] font-bold text-xs sm:text-sm uppercase tracking-wider">Testimoni Klien</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3D3E40] mt-2">Dipercaya oleh Pemimpin Industri</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                    <!-- Testimoni 1 -->
+                    <div class="adifa-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-[#E1253E] mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                                "ADIFA membantu kami menyatukan sistem ERP logistik hingga 3x lebih cepat sekaligus merancang strategi digital marketing yang mendatangkan klien korporat baru secara konsisten."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-4 border-t border-slate-100">
+                            <div class="w-11 h-11 rounded-full bg-[#6CB6D6] flex items-center justify-center text-white font-bold text-sm">BP</div>
+                            <div>
+                                <div class="text-[#3D3E40] font-bold text-sm">Budi Pratama</div>
+                                <div class="text-xs text-slate-500">VP of Operations, PT Nusantara Logistik</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 2 -->
+                    <div class="adifa-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-[#E1253E] mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                                "Kampanye peluncuran produk FMCG kami bersama ADIFA mencatat ROAS 4.6x dalam dua bulan pertama. Kombinasi video kreatif dan optimasi Meta & TikTok Ads mereka benar-benar berdampak."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-4 border-t border-slate-100">
+                            <div class="w-11 h-11 rounded-full bg-[#E1253E] flex items-center justify-center text-white font-bold text-sm">RW</div>
+                            <div>
+                                <div class="text-[#3D3E40] font-bold text-sm">Rina Wijaya</div>
+                                <div class="text-xs text-slate-500">Head of Marketing, Sari Rasa Sejahtera</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 3 -->
+                    <div class="adifa-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-[#E1253E] mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-[#E1253E]"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                                "Tim UI/UX dan developer aplikasi mobile ADIFA sangat responsif dan detail. Aplikasi fintech kami kini memiliki rating 4.8 di Play Store dengan penurunan tingkat drop-off pengguna hingga 42%."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 pt-4 border-t border-slate-100">
+                            <div class="w-11 h-11 rounded-full bg-[#A4CE3A] flex items-center justify-center text-[#3D3E40] font-bold text-sm">AK</div>
+                            <div>
+                                <div class="text-[#3D3E40] font-bold text-sm">Andi Kurniawan</div>
+                                <div class="text-xs text-slate-500">CTO, DanaKilat Finansial</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== KONTAK & FORMULIR KONSULTASI ==================== -->
+        <section id="kontak" class="py-20 lg:py-28 bg-[#F8FAFC] border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-5 reveal">
+                        <span class="text-[#E1253E] font-bold text-xs sm:text-sm uppercase tracking-wider">Hubungi PT. Adifa Mitra Kreasi</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3D3E40] mt-2 mb-4">Siap Mengakselerasi Bisnis Anda?</h2>
+                        <p class="text-slate-600 leading-relaxed mb-8">
+                            Diskusikan kebutuhan sistem IT atau kampanye periklanan Anda bersama tim <strong class="text-[#3D3E40]">PT. Adifa Mitra Kreasi</strong>. Jadwalkan sesi konsultasi gratis tanpa komitmen.
+                        </p>
+
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#E1253E]/10 text-[#E1253E] flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-[#3D3E40] font-bold text-sm">Kantor Pusat PT. Adifa Mitra Kreasi</h4>
+                            <p id="contact-address" class="text-sm text-slate-600 mt-0.5">Mediterania Regency Cikunir B/100B Kota Bekasi</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#6CB6D6]/15 text-[#3B8EB2] flex items-center justify-center shrink-0">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-[#3D3E40] font-bold text-sm">Email</h4>
+                            <a id="contact-email-link" href="mailto:marketing@adifa.web.id" class="inline-block text-sm text-slate-600 hover:text-[#E1253E] transition-colors mt-0.5">marketing@adifa.web.id</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#A4CE3A]/20 text-[#729618] flex items-center justify-center shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-[#3D3E40] font-bold text-sm">Telepon / WhatsApp</h4>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600 mt-0.5">
+                                <a id="contact-phone-link" href="tel:082258841106" class="hover:text-[#E1253E] transition-colors">082258841106</a>
+                                <span class="text-slate-300">•</span>
+                                <a id="contact-wa-link" href="https://wa.me/6282258841106" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#698B14] hover:text-[#E1253E] transition-colors inline-flex items-center gap-1">
+                                    <span>Chat WhatsApp</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consultation Form -->
+                    <div class="lg:col-span-7 reveal">
+                        <div class="adifa-card rounded-3xl p-6 sm:p-8">
+                            <h3 class="text-xl font-bold text-[#3D3E40] mb-6">Formulir Konsultasi Gratis</h3>
+                            
+                            <!-- Success Banner (Hidden by default) -->
+                            <div id="form-success" class="hidden mb-6 p-4 rounded-2xl bg-[#A4CE3A]/20 border border-[#A4CE3A] text-[#3D3E40] flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5 text-[#698B14]"></i>
+                                <div class="text-sm">
+                                    <strong class="block font-bold text-[#3D3E40]">Terima kasih! Pesan Anda telah terkirim.</strong>
+                                    Tim konsultan PT. Adifa Mitra Kreasi akan menghubungi Anda dalam waktu maksimal 1x24 jam kerja.
+                                </div>
+                            </div>
+
+                            <!-- Error Banner (Hidden by default) -->
+                            <div id="form-error" class="hidden mb-6 p-4 rounded-2xl bg-[#E1253E]/10 border border-[#E1253E]/30 text-[#E1253E] flex items-start gap-3">
+                                <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                                <div id="form-error-text" class="text-sm font-medium">Mohon lengkapi semua kolom yang wajib diisi.</div>
+                            </div>
+
+                            <form id="consultation-form" class="space-y-5" novalidate>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="nama" class="block text-xs font-bold text-[#3D3E40] mb-2">Nama Lengkap *</label>
+                                        <input type="text" id="nama" name="nama" required placeholder="Contoh: Dimas Saputra"
+                                            class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-300 text-[#3D3E40] placeholder-slate-400 text-sm focus:outline-none focus:border-[#E1253E] focus:ring-1 focus:ring-[#E1253E] transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-xs font-bold text-[#3D3E40] mb-2">Email Bisnis *</label>
+                                        <input type="email" id="email" name="email" required placeholder="dimas@perusahaan.co.id"
+                                            class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-300 text-[#3D3E40] placeholder-slate-400 text-sm focus:outline-none focus:border-[#E1253E] focus:ring-1 focus:ring-[#E1253E] transition-colors">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="perusahaan" class="block text-xs font-bold text-[#3D3E40] mb-2">Nama Perusahaan *</label>
+                                        <input type="text" id="perusahaan" name="perusahaan" required placeholder="PT Maju Bersama"
+                                            class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-300 text-[#3D3E40] placeholder-slate-400 text-sm focus:outline-none focus:border-[#E1253E] focus:ring-1 focus:ring-[#E1253E] transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="layanan-minat" class="block text-xs font-bold text-[#3D3E40] mb-2">Minat Layanan *</label>
+                                        <select id="layanan-minat" name="layanan" required
+                                            class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-300 text-[#3D3E40] text-sm focus:outline-none focus:border-[#E1253E] focus:ring-1 focus:ring-[#E1253E] transition-colors">
+                                            <option value="" disabled selected>Pilih layanan...</option>
+                                            <option value="Solusi IT">Solusi IT (Web, Mobile, ERP, Cloud)</option>
+                                            <option value="Periklanan">Periklanan & Kreatif (Ads, Branding, Video)</option>
+                                            <option value="Paket Terpadu">Paket Terpadu (IT + Periklanan)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="pesan" class="block text-xs font-bold text-[#3D3E40] mb-2">Ceritakan Kebutuhan Proyek Anda *</label>
+                                    <textarea id="pesan" name="pesan" rows="4" required placeholder="Jelaskan secara singkat target, tantangan, atau estimasi jadwal proyek Anda..."
+                                        class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-300 text-[#3D3E40] placeholder-slate-400 text-sm focus:outline-none focus:border-[#E1253E] focus:ring-1 focus:ring-[#E1253E] transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 rounded-xl bg-[#E1253E] hover:bg-[#DC2626] text-white font-semibold text-sm shadow-lg shadow-[#E1253E]/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                    <span>Kirim Permintaan Konsultasi</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
+                <!-- Company Summary -->
+                <div class="lg:col-span-4">
+                    <a href="#beranda" class="flex items-center gap-2.5 mb-4">
+                        <span class="text-[#3D3E40] font-extrabold text-2xl tracking-tight">ADIFA</span>
+                        <svg viewBox="0 0 44 44" class="w-8 h-8 shrink-0" aria-hidden="true">
+                            <polygon points="4,10 18,10 18,24 4,24" fill="#A4CE3A" />
+                            <polygon points="18,24 38,4 38,24" fill="#E1253E" />
+                    <div class="text-xs font-extrabold tracking-wider uppercase mb-1">
+                        <span class="text-[#3D3E40]">PT. Adifa Mitra Kreasi</span>
+                    </div>
+                    <div class="text-[11px] font-extrabold tracking-wider uppercase mb-3">
+                        <span class="text-[#3D3E40]">INTEGRATED SYSTEM</span>
+                        <span class="text-[#E1253E]"> - ONE SOLUTION</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        PT. Adifa Mitra Kreasi (ADIFA) adalah mitra terpadu di bidang IT dan periklanan yang menyatukan sistem terintegrasi, kreativitas visual, dan strategi pemasaran terukur untuk pertumbuhan bisnis Anda.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#kontak" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-[#F8FAFC] border border-slate-200 flex items-center justify-center text-[#3D3E40] hover:text-white hover:bg-[#E1253E] hover:border-[#E1253E] transition-colors">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#kontak" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-[#F8FAFC] border border-slate-200 flex items-center justify-center text-[#3D3E40] hover:text-white hover:bg-[#E1253E] hover:border-[#E1253E] transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#kontak" aria-label="Globe" class="w-9 h-9 rounded-lg bg-[#F8FAFC] border border-slate-200 flex items-center justify-center text-[#3D3E40] hover:text-white hover:bg-[#E1253E] hover:border-[#E1253E] transition-colors">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-[#3D3E40] font-bold text-sm mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li><a href="#beranda" class="hover:text-[#E1253E] transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-[#E1253E] transition-colors">Tentang ADIFA</a></li>
+                        <li><a href="#portofolio" class="hover:text-[#E1253E] transition-colors">Portofolio</a></li>
+                        <li><a href="#proses" class="hover:text-[#E1253E] transition-colors">Proses Kerja</a></li>
+                        <li><a href="#kontak" class="hover:text-[#E1253E] transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-[#3D3E40] font-bold text-sm mb-4">Layanan Utama</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li><a href="#layanan" class="hover:text-[#E1253E] transition-colors">Web & Aplikasi Mobile</a></li>
+                        <li><a href="#layanan" class="hover:text-[#E1253E] transition-colors">Sistem Enterprise & ERP</a></li>
+                        <li><a href="#layanan" class="hover:text-[#E1253E] transition-colors">Performance Marketing</a></li>
+                        <li><a href="#layanan" class="hover:text-[#E1253E] transition-colors">Branding & Identitas Visual</a></li>
+                        <li><a href="#layanan" class="hover:text-[#E1253E] transition-colors">Produksi Video & Motion</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-[#3D3E40] font-bold text-sm mb-4">Kontak & Insight ADIFA</h4>
+                    <div class="space-y-1.5 text-xs text-slate-600 mb-4">
+                        <p class="leading-relaxed"><strong class="text-[#3D3E40]">Alamat:</strong> <span id="footer-address">Mediterania Regency Cikunir B/100B Kota Bekasi</span></p>
+                        <p><strong class="text-[#3D3E40]">Email:</strong> <a id="footer-email-link" href="mailto:marketing@adifa.web.id" class="hover:text-[#E1253E] transition-colors">marketing@adifa.web.id</a></p>
+                        <p><strong class="text-[#3D3E40]">Telp / WA:</strong> <a id="footer-phone-link" href="tel:082258841106" class="hover:text-[#E1253E] transition-colors">082258841106</a> (<a id="footer-wa-link" href="https://wa.me/6282258841106" target="_blank" rel="noopener noreferrer" class="text-[#698B14] hover:text-[#E1253E] font-semibold transition-colors">WhatsApp</a>)</p>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3 leading-relaxed">Dapatkan wawasan sistem terintegrasi dan strategi periklanan langsung ke email Anda.</p>
+                    <form id="newsletter-form" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input type="email" id="newsletter-email" required placeholder="Email Anda..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-300 text-[#3D3E40] placeholder-slate-400 text-xs focus:outline-none focus:border-[#E1253E]">
+                            <button type="submit" aria-label="Berlangganan" class="px-4 py-2.5 rounded-xl bg-[#E1253E] hover:bg-[#DC2626] text-white text-xs font-semibold transition-colors shrink-0">
+                                Daftar
+                            </button>
+                        </div>
+                        <p id="newsletter-msg" class="text-xs hidden"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p id="footer-copyright">&copy; 2026 PT. Adifa Mitra Kreasi (ADIFA — INTEGRATED SYSTEM - ONE SOLUTION). Seluruh hak cipta dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#kontak" class="hover:text-[#3D3E40] transition-colors">Kebijakan Privasi</a>
+                    <a href="#kontak" class="hover:text-[#3D3E40] transition-colors">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL PORTOFOLIO ==================== -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#3D3E40]/60 backdrop-blur-sm">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+            <button type="button" onclick="closePortfolioModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#3D3E40] flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider mb-3"></span>
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-[#3D3E40] mb-1"></h3>
+            <p id="modal-client" class="text-sm text-slate-500 mb-6"></p>
+
+            <div class="p-4 rounded-2xl bg-[#A4CE3A]/15 border border-[#A4CE3A]/40 mb-6 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#A4CE3A]/30 text-[#698B14] flex items-center justify-center shrink-0">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-[#698B14] font-bold uppercase tracking-wider">Dampak & Hasil Terukur</div>
+                    <div id="modal-metric" class="text-base sm:text-lg font-extrabold text-[#3D3E40]"></div>
+                </div>
+            </div>
+
+            <div class="space-y-5 text-sm leading-relaxed">
+                <div>
+                    <h4 class="text-[#3D3E40] font-bold mb-1.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#E1253E]"></span>
+                        Tantangan
+                    </h4>
+                    <p id="modal-challenge" class="text-slate-600"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-[#3D3E40] font-bold mb-1.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#6CB6D6]"></span>
+                        Solusi ADIFA
+                    </h4>
+                    <p id="modal-solution" class="text-slate-600"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-[#3D3E40] font-bold mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#A4CE3A]"></span>
+                        Teknologi / Kanal yang Digunakan
+                    </h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <span class="text-xs text-slate-500">Ingin hasil serupa untuk bisnis Anda?</span>
+                <a href="#kontak" onclick="closePortfolioModal()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#E1253E] hover:bg-[#DC2626] text-white text-sm font-semibold text-center transition-colors">
+                    Konsultasikan Proyek Serupa
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        const defaultServicesData = [
+            { id: 'srv-1', category: 'it', icon: 'globe', badgeBg: 'bg-[#6CB6D6]/15 text-[#3B8EB2]', iconBox: 'bg-[#6CB6D6]/15 text-[#3B8EB2]', title: 'Pengembangan Web & Aplikasi Mobile', desc: 'Aplikasi web responsif dan aplikasi iOS/Android berkinerja tinggi dengan arsitektur modern yang aman dan terukur.' },
+            { id: 'srv-2', category: 'it', icon: 'layers', badgeBg: 'bg-[#6CB6D6]/15 text-[#3B8EB2]', iconBox: 'bg-[#A4CE3A]/20 text-[#729618]', title: 'Sistem Enterprise & ERP Terintegrasi', desc: 'Digitalisasi operasional bisnis, manajemen inventori, keuangan, dan CRM terpusat untuk efisiensi lintas divisi.' },
+            { id: 'srv-3', category: 'it', icon: 'cloud-cog', badgeBg: 'bg-[#6CB6D6]/15 text-[#3B8EB2]', iconBox: 'bg-[#E1253E]/10 text-[#E1253E]', title: 'Infrastruktur Cloud & Integrasi API', desc: 'Deployment cloud yang andal, integrasi sistem pihak ketiga, serta pengamanan data dan layanan berkelanjutan.' },
+            { id: 'srv-4', category: 'it', icon: 'layout', badgeBg: 'bg-[#6CB6D6]/15 text-[#3B8EB2]', iconBox: 'bg-[#6CB6D6]/15 text-[#3B8EB2]', title: 'Desain UI/UX & Produk Digital', desc: 'Riset pengguna, wireframing, prototyping interaktif, dan sistem desain yang meningkatkan retensi serta konversi.' },
+            { id: 'srv-5', category: 'ads', icon: 'megaphone', badgeBg: 'bg-[#E1253E]/10 text-[#E1253E]', iconBox: 'bg-[#E1253E]/10 text-[#E1253E]', title: 'Performance Marketing & Paid Ads', desc: 'Kampanye iklan terukur di Google Ads, Meta Ads, dan TikTok Ads yang berfokus pada ROI, ROAS, serta perolehan prospek.' },
+            { id: 'srv-6', category: 'ads', icon: 'palette', badgeBg: 'bg-[#E1253E]/10 text-[#E1253E]', iconBox: 'bg-[#A4CE3A]/20 text-[#729618]', title: 'Strategi Branding & Identitas Visual', desc: 'Perancangan logo, brand guideline, positioning pasar, dan identitas visual yang konsisten dan berkarakter.' },
+            { id: 'srv-7', category: 'ads', icon: 'share-2', badgeBg: 'bg-[#E1253E]/10 text-[#E1253E]', iconBox: 'bg-[#6CB6D6]/15 text-[#3B8EB2]', title: 'Manajemen Media Sosial', desc: 'Perencanaan konten kreatif, copywriting persuasif, manajemen komunitas, dan kolaborasi kreator/KOL.' },
+            { id: 'srv-8', category: 'ads', icon: 'video', badgeBg: 'bg-[#E1253E]/10 text-[#E1253E]', iconBox: 'bg-[#E1253E]/10 text-[#E1253E]', title: 'Produksi Video & Motion Graphics', desc: 'Video komersial, animasi explainer 2D/3D, dan konten video pendek berkonversi tinggi untuk kampanye Anda.' }
+        ];
+
+        const defaultPortfolioData = [
+            {
+                id: 1,
+                category: 'it',
+                categoryLabel: 'IT Project',
+                badgeClass: 'bg-[#6CB6D6]/20 text-[#3282A6]',
+                gradient: 'from-[#6CB6D6]/25 via-[#F8FAFC] to-white',
+                icon: 'smartphone',
+                title: 'Aplikasi Mobile Fintech DanaKilat',
+                client: 'PT DanaKilat Finansial Indonesia',
+                metric: '+68% Transaksi Aktif & Rating 4.8★',
+                challenge: 'Aplikasi lama mengalami performa lambat saat jam sibuk dan tingkat drop-off pengguna tinggi pada proses verifikasi KYC.',
+                solution: 'Membangun ulang aplikasi menggunakan Flutter dengan arsitektur microservices serta menyederhanakan alur e-KYC menjadi kurang dari 2 menit.',
+                tags: ['Flutter', 'Node.js', 'AWS Cloud', 'UI/UX Redesign', 'Biometric Auth'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 2,
+                category: 'ads',
+                categoryLabel: 'Periklanan',
+                badgeClass: 'bg-[#E1253E]/15 text-[#E1253E]',
+                gradient: 'from-[#E1253E]/15 via-[#F8FAFC] to-white',
+                icon: 'megaphone',
+                title: 'Kampanye Peluncuran Produk FMCG',
+                client: 'Sari Rasa Sejahtera',
+                metric: 'ROAS 4.6x & 12 Juta Impresi',
+                challenge: 'Memperkenalkan lini minuman sehat baru di pasar yang sangat kompetitif dengan anggaran akuisisi yang ketat.',
+                solution: 'Menjalankan kampanye omnichannel berbasis video pendek di TikTok & Instagram Reels, dipadukan dengan retargeting Meta Ads dinamis.',
+                tags: ['Meta Ads', 'TikTok Ads', 'Video Production', 'KOL Management', 'Conversion API'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 3,
+                category: 'it',
+                categoryLabel: 'IT Project',
+                badgeClass: 'bg-[#6CB6D6]/20 text-[#3282A6]',
+                gradient: 'from-[#6CB6D6]/25 via-[#F8FAFC] to-white',
+                icon: 'server',
+                title: 'Dashboard ERP & Tracking Logistik',
+                client: 'PT Nusantara Logistik Express',
+                metric: 'Efisiensi Operasional Meningkat 45%',
+                challenge: 'Proses pelacakan armada dan pencatatan gudang masih terpisah di beberapa sistem manual sehingga rawan keterlambatan.',
+                solution: 'Mengembangkan sistem ERP terpusat berbasis web dengan integrasi GPS real-time, otomatisasi invoice, dan analitik rute pengiriman.',
+                tags: ['React.js', 'Go (Golang)', 'PostgreSQL', 'Google Maps API', 'Docker'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 4,
+                category: 'ads',
+                categoryLabel: 'Periklanan',
+                badgeClass: 'bg-[#A4CE3A]/25 text-[#6A8C14]',
+                gradient: 'from-[#A4CE3A]/20 via-[#F8FAFC] to-white',
+                icon: 'palette',
+                title: 'Rebranding & Iklan OOH Retail Modern',
+                client: 'Kopi Senja Roastery',
+                metric: '+120% Kunjungan Gerai dalam 3 Bulan',
+                challenge: 'Identitas merek lama terasa kurang relevan dengan segmen milenial dan Gen-Z di kota-kota besar.',
+                solution: 'Merancang ulang logo, kemasan produk, panduan merek, serta mengeksekusi kampanye digital billboard (DOOH) di titik strategis Jakarta.',
+                tags: ['Brand Identity', 'Packaging Design', 'DOOH Advertising', 'Social Media'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 5,
+                category: 'ads',
+                categoryLabel: 'Periklanan',
+                badgeClass: 'bg-[#E1253E]/15 text-[#E1253E]',
+                gradient: 'from-[#E1253E]/15 via-[#F8FAFC] to-white',
+                icon: 'trending-up',
+                title: 'Performance Marketing Properti Premium',
+                client: 'Graha Mandiri Properti',
+                metric: '320+ Qualified Leads / Bulan (CPL -35%)',
+                challenge: 'Biaya per prospek (CPL) terlalu tinggi sementara tingkat konversi kunjungan lokasi masih rendah.',
+                solution: 'Membangun landing page interaktif berkecepatan tinggi, integrasi WhatsApp CRM otomatis, dan optimasi Google Search & Display Ads.',
+                tags: ['Google Ads', 'Landing Page CRO', 'WhatsApp CRM', 'Analytics'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 6,
+                category: 'ads',
+                categoryLabel: 'Periklanan',
+                badgeClass: 'bg-[#A4CE3A]/25 text-[#6A8C14]',
+                gradient: 'from-[#A4CE3A]/20 via-[#F8FAFC] to-white',
+                icon: 'layers',
+                title: 'Identitas Visual & Web Korporat B2B SaaS',
+                client: 'CloudSync Indonesia',
+                metric: '+85% Permintaan Demo Korporat',
+                challenge: 'Tampilan digital perusahaan belum mencerminkan kapabilitas teknologi enterprise yang mereka tawarkan.',
+                solution: 'Menciptakan identitas visual modern, motion graphics penjelasan produk, dan website korporat interaktif yang dioptimasi SEO.',
+                tags: ['Brand Strategy', 'Motion Graphics', 'Web Development', 'Technical SEO'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 7,
+                category: 'infrastructure',
+                categoryLabel: 'Pembangunan infrastruktur',
+                badgeClass: 'bg-[#6CB6D6]/20 text-[#3282A6]',
+                gradient: 'from-[#6CB6D6]/25 via-[#A4CE3A]/10 to-white',
+                icon: 'network',
+                title: 'Pembangunan Jaringan Fiber Optik & Server Room Terpadu',
+                client: 'Kawasan Industri Cikunir Prima',
+                metric: '99.99% Ketersediaan Jaringan & Latensi < 4ms',
+                challenge: 'Koneksi antar gedung pabrik dan gudang sering mengalami gangguan saat transfer data besar dan operasional shift malam.',
+                solution: 'Merancang dan membangun jaringan fiber optik backbone, ruang server berstandar keamanan, serta sistem monitoring infrastruktur terpusat.',
+                tags: ['Fiber Optic Backbone', 'Server Room', 'SD-WAN', 'Network Monitoring', 'Redundant Power'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 8,
+                category: 'infrastructure',
+                categoryLabel: 'Pembangunan infrastruktur',
+                badgeClass: 'bg-[#A4CE3A]/25 text-[#6A8C14]',
+                gradient: 'from-[#A4CE3A]/20 via-[#F8FAFC] to-white',
+                icon: 'building-2',
+                title: 'Infrastruktur Smart Access, CCTV & Data Center Cabang',
+                client: 'PT Sentra Niaga Nusantara',
+                metric: '18 Cabang Terhubung & Respons Insiden -52%',
+                challenge: 'Pengelolaan keamanan fisik, akses ruangan, dan infrastruktur jaringan di berbagai kantor cabang belum terstandarisasi.',
+                solution: 'Melaksanakan pembangunan infrastruktur terintegrasi mencakup pemasangan kabel terstruktur, smart access control, CCTV analitik, dan rack server cabang.',
+                tags: ['Structured Cabling', 'Smart Access', 'IP CCTV', 'Edge Data Center', 'VPN Site-to-Site'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 9,
+                category: 'infrastructure',
+                categoryLabel: 'Pembangunan infrastruktur',
+                badgeClass: 'bg-[#E1253E]/15 text-[#E1253E]',
+                gradient: 'from-[#E1253E]/15 via-[#6CB6D6]/15 to-white',
+                icon: 'monitor-play',
+                title: 'Instalasi Infrastruktur Videotron & Reklame Luar Ruang Terpadu',
+                client: 'PT Mega Trans Nusantara',
+                metric: '6 Titik LED Outdoor Aktif & Uptime Tayang 99.8%',
+                challenge: 'Konstruksi rangka reklame luar ruang sebelumnya belum terintegrasi dengan sistem kendali konten jarak jauh serta pemantauan daya dan cuaca.',
+                solution: 'Membangun struktur baja outdoor bersertifikasi, panel LED outdoor ber-kecerahan tinggi, link fiber optik ke control room, serta sistem manajemen jadwal tayang terpusat.',
+                tags: ['Outdoor LED Videotron', 'Konstruksi Reklame', 'Fiber Link Control', 'CMS Jadwal Tayang', 'Sensor Cuaca & Daya'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            },
+            {
+                id: 10,
+                category: 'infrastructure',
+                categoryLabel: 'Pembangunan infrastruktur',
+                badgeClass: 'bg-[#6CB6D6]/20 text-[#3282A6]',
+                gradient: 'from-[#6CB6D6]/25 via-[#F8FAFC] to-white',
+                icon: 'hard-drive',
+                title: 'Pembangunan Data Center Modular, UPS & Sistem Pendingin Presisi',
+                client: 'PT Karya Mandiri Sentosa',
+                metric: 'PUE 1.38 & Kapasitas Rak Meningkat 2.5x',
+                challenge: 'Pertumbuhan aplikasi bisnis dan beban penyimpanan data membuat ruang TI lama cepat panas dan rawan pemadaman listrik mendadak.',
+                solution: 'Membangun data center modular lengkap dengan rack server tertutup, dual UPS redundan, precision cooling, serta pemantauan suhu dan daya secara real-time.',
+                tags: ['Modular Data Center', 'Redundant UPS', 'Precision Cooling', 'Environmental Sensor', 'Structured Power'],
+                deliveredBy: 'PT. Adifa Mitra Kreasi'
+            }
+        ];
+
+        const defaultProfileData = {
+            companyName: 'PT. Adifa Mitra Kreasi',
+            tagline: 'INTEGRATED SYSTEM - ONE SOLUTION',
+            heroMain: 'IT Solution &',
+            heroAccent: 'Periklanan',
+            heroDesc: 'PT. Adifa Mitra Kreasi (ADIFA) menyatukan rekayasa perangkat lunak (IT) dengan strategi periklanan & kreatif untuk menghadirkan INTEGRATED SYSTEM - ONE SOLUTION—mempercepat operasional bisnis sekaligus meningkatkan performa pemasaran Anda.',
+            aboutTitle: 'Satu Mitra Terpadu untuk Sistem IT & Pertumbuhan Merek Anda',
+            vision: 'Menjadi penyedia solusi sistem terintegrasi dan periklanan terpercaya yang mendorong daya saing berkelanjutan bagi perusahaan.',
+            mission: 'Menghadirkan sistem IT yang skalabel serta kampanye periklanan kreatif berbasis data dalam satu solusi terpadu.',
+            address: 'Mediterania Regency Cikunir B/100B Kota Bekasi',
+            email: 'marketing@adifa.web.id',
+            phone: '082258841106',
+            stats: [
+                { value: '150+', label: 'Proyek Selesai', colorClass: 'text-[#E1253E]', borderClass: 'border-t-[#E1253E]' },
+                { value: '98%', label: 'Kepuasan Klien', colorClass: 'text-[#3D3E40]', borderClass: 'border-t-[#A4CE3A]' },
+                { value: '8+', label: 'Tahun Pengalaman', colorClass: 'text-[#3D3E40]', borderClass: 'border-t-[#6CB6D6]' },
+                { value: '50+', label: 'Klien Korporat', colorClass: 'text-[#E1253E]', borderClass: 'border-t-[#3D3E40]' }
+            ]
+        };
+
+        let activeServiceTab = 'it';
+        let activePortfolioFilter = 'all';
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', !isHidden);
+            iconClose.classList.toggle('hidden', isHidden);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
+
+        // 2. Render Profile, Stats, Services & Portfolio
+        function renderProfileAndContact() {
+            const p = defaultProfileData;
+            document.title = `${p.companyName} (ADIFA) — ${p.tagline} | IT & Periklanan`;
+
+            const companyBadge = document.getElementById('hero-company-badge');
+            const taglineBadge = document.getElementById('hero-tagline-badge');
+            const headline = document.getElementById('hero-headline');
+            const desc = document.getElementById('hero-description');
+            const aboutTitle = document.getElementById('about-title');
+            const vision = document.getElementById('about-vision');
+            const mission = document.getElementById('about-mission');
+
+            if (companyBadge) companyBadge.textContent = p.companyName;
+            if (taglineBadge) taglineBadge.textContent = p.tagline;
+            if (headline) headline.innerHTML = `${p.heroMain} <span class="text-[#E1253E]">${p.heroAccent}</span>`;
+            if (desc) desc.textContent = p.heroDesc;
+            if (aboutTitle) aboutTitle.textContent = p.aboutTitle;
+            if (vision) vision.textContent = p.vision;
+            if (mission) mission.textContent = p.mission;
+
+            const cleanPhone = (p.phone || '082258841106').replace(/[^0-9]/g, '');
+            const waPhone = cleanPhone.startsWith('0') ? '62' + cleanPhone.slice(1) : cleanPhone;
+
+            const contactAddress = document.getElementById('contact-address');
+            const contactEmailLink = document.getElementById('contact-email-link');
+            const contactPhoneLink = document.getElementById('contact-phone-link');
+            const contactWaLink = document.getElementById('contact-wa-link');
+
+            if (contactAddress) contactAddress.textContent = p.address;
+            if (contactEmailLink) {
+                contactEmailLink.textContent = p.email;
+                contactEmailLink.href = `mailto:${p.email}`;
+            }
+            if (contactPhoneLink) {
+                contactPhoneLink.textContent = p.phone;
+                contactPhoneLink.href = `tel:${cleanPhone}`;
+            }
+            if (contactWaLink) {
+                contactWaLink.href = `https://wa.me/${waPhone}`;
+            }
+
+            const footerAddress = document.getElementById('footer-address');
+            const footerEmailLink = document.getElementById('footer-email-link');
+            const footerPhoneLink = document.getElementById('footer-phone-link');
+            const footerWaLink = document.getElementById('footer-wa-link');
+            const footerCopyright = document.getElementById('footer-copyright');
+
+            if (footerAddress) footerAddress.textContent = p.address;
+            if (footerEmailLink) {
+                footerEmailLink.textContent = p.email;
+                footerEmailLink.href = `mailto:${p.email}`;
+            }
+            if (footerPhoneLink) {
+                footerPhoneLink.textContent = p.phone;
+                footerPhoneLink.href = `tel:${cleanPhone}`;
+            }
+            if (footerWaLink) {
+                footerWaLink.href = `https://wa.me/${waPhone}`;
+            }
+            if (footerCopyright) {
+                footerCopyright.textContent = `© 2026 ${p.companyName} (ADIFA — ${p.tagline}). Seluruh hak cipta dilindungi.`;
+            }
+
+            const statsGrid = document.getElementById('stats-grid');
+            if (statsGrid && Array.isArray(p.stats)) {
+                statsGrid.innerHTML = p.stats.map(st => `
+                    <div class="adifa-card rounded-2xl p-6 text-center border-t-4 ${st.borderClass || 'border-t-[#E1253E]'}">
+                        <div class="text-3xl sm:text-4xl font-extrabold ${st.colorClass || 'text-[#3D3E40]'}">${st.value}</div>
+                        <div class="text-sm text-slate-600 mt-1.5 font-semibold">${st.label}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            if (!grid) return;
+            grid.innerHTML = defaultServicesData.map(srv => {
+                const isHidden = activeServiceTab !== 'all' && srv.category !== activeServiceTab;
+                const catLabel = srv.category === 'it' ? 'Solusi IT' : 'Periklanan';
+                return `
+                    <div class="service-card ${isHidden ? 'hidden' : ''} adifa-card rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5" data-category="${srv.category}">
+                        <div class="w-12 h-12 rounded-xl ${srv.iconBox || 'bg-[#6CB6D6]/15 text-[#3B8EB2]'} flex items-center justify-center mb-5">
+                            <i data-lucide="${srv.icon || 'cpu'}" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider ${srv.badgeBg || 'bg-[#6CB6D6]/15 text-[#3B8EB2]'} px-2.5 py-1 rounded-md">${catLabel}</span>
+                        <h3 class="text-lg font-bold text-[#3D3E40] mt-3 mb-2">${srv.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">${srv.desc}</p>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function switchServiceTab(tab) {
+            activeServiceTab = tab;
+            const buttons = document.querySelectorAll('.service-tab');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-[#E1253E]', 'text-white', 'shadow-md', 'shadow-[#E1253E]/25');
+                btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-[#3D3E40]');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-[#3D3E40]');
+                activeBtn.classList.add('bg-[#E1253E]', 'text-white', 'shadow-md', 'shadow-[#E1253E]/25');
+            }
+
+            renderServices();
+        }
+
+        // 3. Portfolio Rendering, Filtering & Modal
+        const portfolioGrid = document.getElementById('portfolio-grid');
+
+        function renderPortfolio(filter = activePortfolioFilter) {
+            activePortfolioFilter = filter;
+            const filtered = filter === 'all' ? defaultPortfolioData : defaultPortfolioData.filter(item => item.category === filter);
+            portfolioGrid.innerHTML = filtered.map(item => `
+                <div onclick="openPortfolioModal(${item.id})" class="adifa-card rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br ${item.gradient} border-b border-slate-100 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider ${item.badgeClass}">${item.categoryLabel}</span>
+                                <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-[#3D3E40] flex items-center justify-center group-hover:bg-[#E1253E] group-hover:text-white group-hover:border-[#E1253E] transition-colors">
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-[#E1253E]">
+                                    <i data-lucide="${item.icon || 'layers'}" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-xs font-bold text-[#3D3E40] bg-white/90 px-3 py-1.5 rounded-lg border border-slate-200">${item.metric}</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-medium text-slate-500 mb-1">Klien: ${item.client} • <span class="text-[#3D3E40] font-semibold">${item.deliveredBy || defaultProfileData.companyName}</span></div>
+                            <h3 class="text-lg font-bold text-[#3D3E40] group-hover:text-[#E1253E] transition-colors mb-2">${item.title}</h3>
+                            <p class="text-sm text-slate-600 line-clamp-2">${item.summary || item.solution}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-5 pt-2 flex items-center text-xs font-bold text-[#E1253E] transition-colors">
+                        <span>Lihat Studi Kasus</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterPortfolio(category) {
+            activePortfolioFilter = category;
+            document.querySelectorAll('.portfolio-filter').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-[#3D3E40]');
+                    btn.classList.add('bg-[#E1253E]', 'text-white');
+                } else {
+                    btn.classList.remove('bg-[#E1253E]', 'text-white');
+                    btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-[#3D3E40]');
+                }
+            });
+            renderPortfolio(category);
+        }
+
+        function renderAllPublicSections() {
+            renderProfileAndContact();
+            renderServices();
+            renderPortfolio(activePortfolioFilter);
+        }
+
+        renderAllPublicSections();
+
+        // Modal Logic
+        const modal = document.getElementById('portfolio-modal');
+
+        function openPortfolioModal(id) {
+            const item = defaultPortfolioData.find(p => String(p.id) === String(id));
+            if (!item) return;
+
+            const badge = document.getElementById('modal-badge');
+            badge.className = `inline-block px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider mb-3 ${item.badgeClass}`;
+            badge.textContent = item.categoryLabel;
+
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-client').textContent = `Klien: ${item.client} — Dikerjakan oleh ${item.deliveredBy || defaultProfileData.companyName}`;
+            document.getElementById('modal-metric').textContent = item.metric;
+            document.getElementById('modal-challenge').textContent = item.challenge;
+            document.getElementById('modal-solution').textContent = item.solution;
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = (item.tags || []).map(tag => 
+                `<span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[#3D3E40] text-xs font-semibold">${tag}</span>`
+            ).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closePortfolioModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closePortfolioModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!modal.classList.contains('hidden')) closePortfolioModal();
+            }
+        });
+
+        // 4. Consultation Form Validation & Submission
+        const form = document.getElementById('consultation-form');
+        const formSuccess = document.getElementById('form-success');
+        const formError = document.getElementById('form-error');
+        const formErrorText = document.getElementById('form-error-text');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.add('hidden');
+            formError.classList.add('hidden');
+
+            const nama = document.getElementById('nama').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const perusahaan = document.getElementById('perusahaan').value.trim();
+            const layanan = document.getElementById('layanan-minat').value;
+            const pesan = document.getElementById('pesan').value.trim();
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!nama || !email || !perusahaan || !layanan || !pesan) {
+                formErrorText.textContent = 'Mohon lengkapi seluruh kolom yang bertanda bintang (*).';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            if (!emailRegex.test(email)) {
+                formErrorText.textContent = 'Format alamat email tidak valid. Mohon periksa kembali.';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            formSuccess.classList.remove('hidden');
+            form.reset();
+        });
+
+        // 5. Newsletter Form
+        const newsletterForm = document.getElementById('newsletter-form');
+        const newsletterMsg = document.getElementById('newsletter-msg');
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            if (emailInput.value.trim()) {
+                newsletterMsg.textContent = 'Berhasil berlangganan! Terima kasih.';
+                newsletterMsg.className = 'text-xs font-semibold text-[#698B14] mt-1 block';
+                emailInput.value = '';
+            }
+        });
+
+        // 6. Scroll Reveal Animation using IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
