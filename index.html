@@ -949,7 +949,21 @@
                                 class="w-full aspect-[4/3] object-cover block">
                         </figure>
                     </div>
-                `
+                `,
+                mediaGallery: [
+                    {
+                        type: 'image',
+                        src: 'foto/butikceria/P1050537.JPG',
+                        fallback: 'https://placehold.co/960x640/E1253E/FFFFFF?text=Butik+Ceria+P1050537',
+                        alt: 'Proses pemasangan papan iklan Butik Ceria menggunakan scaffolding'
+                    },
+                    {
+                        type: 'image',
+                        src: 'foto/butikceria/P1050538.JPG',
+                        fallback: 'https://placehold.co/960x640/3D3E40/FFFFFF?text=Butik+Ceria+P1050538',
+                        alt: 'Tampilan fasad Butik Ceria di area Ruko Griya Aviva Tangerang Selatan'
+                    }
+                ]
             },
             {
                 id: 5,
@@ -1210,6 +1224,11 @@
 
         let activeServiceTab = 'it';
         let activePortfolioFilter = 'all';
+        let modalMediaItems = [];
+        let modalMediaIndex = 0;
+        let modalTouchStartX = 0;
+
+        const modal = document.getElementById('portfolio-modal');
 
         // 1. Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1310,117 +1329,135 @@
 
         function switchServiceTab(tab) {
             activeServiceTab = tab;
-            const buttons = document.querySelectorAll('.service-tab');
-
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-[#E1253E]', 'text-white', 'shadow-md', 'shadow-[#E1253E]/25');
-                btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-[#3D3E40]');
+            document.querySelectorAll('.service-tab').forEach(btn => {
+                const isActive = btn.id === `tab-${tab}`;
+                btn.className = isActive
+                    ? 'service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#E1253E] text-white shadow-md shadow-[#E1253E]/25 transition-all'
+                    : 'service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-[#3D3E40] transition-all';
             });
-
-            const activeBtn = document.getElementById(`tab-${tab}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-[#3D3E40]');
-                activeBtn.classList.add('bg-[#E1253E]', 'text-white', 'shadow-md', 'shadow-[#E1253E]/25');
-            }
-
             renderServices();
-        }
-
-        // 3. Portfolio Rendering, Filtering & Modal
-        const portfolioGrid = document.getElementById('portfolio-grid');
-
-        function renderPortfolio(filter = activePortfolioFilter) {
-            activePortfolioFilter = filter;
-            const filtered = filter === 'all' ? defaultPortfolioData : defaultPortfolioData.filter(item => item.category === filter);
-            portfolioGrid.innerHTML = filtered.map(item => `
-                <div onclick="openPortfolioModal(${item.id})" class="adifa-card rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
-                    <div>
-                        <div class="h-44 bg-gradient-to-br ${item.gradient} border-b border-slate-100 p-6 flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-center justify-between relative z-10">
-                                <span class="px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider ${item.badgeClass}">${item.categoryLabel}</span>
-                                <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-[#3D3E40] flex items-center justify-center group-hover:bg-[#E1253E] group-hover:text-white group-hover:border-[#E1253E] transition-colors">
-                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                                </div>
-                            </div>
-                            <div class="relative z-10 flex items-center gap-3">
-                                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-[#E1253E]">
-                                    <i data-lucide="${item.icon || 'layers'}" class="w-5 h-5"></i>
-                                </div>
-                                <span class="text-xs font-bold text-[#3D3E40] bg-white/90 px-3 py-1.5 rounded-lg border border-slate-200">${item.metric}</span>
-                            </div>
-                        </div>
-                        ${item.customVisual ? `<div class="px-5 pt-4 bg-white"><div class="rounded-xl overflow-hidden border border-slate-200/80 shadow-sm">${item.customVisual}</div></div>` : ''}
-                        <div class="p-6">
-                            <div class="text-xs font-medium text-slate-500 mb-1">Klien: ${item.client} • <span class="text-[#3D3E40] font-semibold">${item.deliveredBy || defaultProfileData.companyName}</span></div>
-                            <h3 class="text-lg font-bold text-[#3D3E40] group-hover:text-[#E1253E] transition-colors mb-2">${item.title}</h3>
-                            <p class="text-sm text-slate-600 line-clamp-2">${item.summary || item.solution}</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-5 pt-2 flex items-center text-xs font-bold text-[#E1253E] transition-colors">
-                        <span>Lihat Studi Kasus</span>
-                        <i data-lucide="chevron-right" class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"></i>
-                    </div>
-                </div>
-            `).join('');
-            lucide.createIcons();
         }
 
         function filterPortfolio(category) {
             activePortfolioFilter = category;
             document.querySelectorAll('.portfolio-filter').forEach(btn => {
-                if (btn.dataset.filter === category) {
-                    btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-[#3D3E40]');
-                    btn.classList.add('bg-[#E1253E]', 'text-white');
-                } else {
-                    btn.classList.remove('bg-[#E1253E]', 'text-white');
-                    btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-[#3D3E40]');
-                }
+                const isActive = btn.dataset.filter === category;
+                btn.className = isActive
+                    ? 'portfolio-filter px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#E1253E] text-white transition-all'
+                    : 'portfolio-filter px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-[#3D3E40] hover:border-[#E1253E] transition-all';
             });
-            renderPortfolio(category);
+            renderPortfolio();
         }
 
-        function renderAllPublicSections() {
-            renderProfileAndContact();
-            renderServices();
-            renderPortfolio(activePortfolioFilter);
+        function renderPortfolio() {
+            const grid = document.getElementById('portfolio-grid');
+            if (!grid) return;
+
+            const filtered = activePortfolioFilter === 'all'
+                ? defaultPortfolioData
+                : defaultPortfolioData.filter(item => item.category === activePortfolioFilter);
+
+            grid.innerHTML = filtered.map(item => `
+                <article onclick="openPortfolioModal(${item.id})" class="adifa-card rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="p-5 bg-gradient-to-br ${item.gradient} border-b border-slate-100">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider ${item.badgeClass}">${item.categoryLabel}</span>
+                                <i data-lucide="${item.icon || 'folder'}" class="w-5 h-5 text-[#3D3E40]/70"></i>
+                            </div>
+                            ${item.customVisual ? `<div class="mt-2">${item.customVisual}</div>` : ''}
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-extrabold text-[#3D3E40] leading-snug mb-1.5">${item.title}</h3>
+                            <p class="text-xs text-slate-500 mb-4">Klien: ${item.client} — Dikerjakan oleh ${item.deliveredBy}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100">
+                        <span class="text-xs font-bold text-[#698B14]">${item.metric}</span>
+                        <span class="text-xs font-bold text-[#E1253E] inline-flex items-center gap-1">
+                            Detail <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
         }
 
-        renderAllPublicSections();
-
-        // Modal Logic
-        const modal = document.getElementById('portfolio-modal');
-
-        function openPortfolioModal(id) {
-            const item = defaultPortfolioData.find(p => String(p.id) === String(id));
-            if (!item) return;
-
-            const badge = document.getElementById('modal-badge');
-            badge.className = `inline-block px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider mb-3 ${item.badgeClass}`;
-            badge.textContent = item.categoryLabel;
-
-            document.getElementById('modal-title').textContent = item.title;
-            document.getElementById('modal-client').textContent = `Klien: ${item.client} — Dikerjakan oleh ${item.deliveredBy || defaultProfileData.companyName}`;
-
+        function renderModalMediaGallery() {
             const visualWrap = document.getElementById('modal-visual-wrap');
             const visualContent = document.getElementById('modal-visual-content');
-            if (visualWrap && visualContent) {
-                if (item.customVisual) {
-                    visualContent.innerHTML = item.customVisual;
-                    visualWrap.classList.remove('hidden');
-                } else {
-                    visualContent.innerHTML = '';
-                    visualWrap.classList.add('hidden');
-                }
-            }
+            if (!visualWrap || !visualContent) return;
 
+            if (modalMediaItems.length > 0) {
+                const current = modalMediaItems[modalMediaIndex] || modalMediaItems[0];
+                const hasMultiple = modalMediaItems.length > 1;
+                visualWrap.classList.remove('hidden');
+                visualContent.innerHTML = `
+                    <div class="relative select-none"
+                        ontouchstart="modalTouchStartX = event.touches[0].clientX"
+                        ontouchend="const dx = event.changedTouches[0].clientX - modalTouchStartX; if (Math.abs(dx) > 40) swapModalMedia(dx < 0 ? 1 : -1);">
+                        <img src="${current.src}" alt="${current.alt || ''}"
+                            onerror="this.onerror=null;this.src='${current.fallback || 'https://placehold.co/960x640/3D3E40/FFFFFF?text=Preview'}';"
+                            class="w-full max-h-[55vh] object-contain rounded-xl bg-slate-900/5 mx-auto block">
+                        ${hasMultiple ? `
+                            <button type="button" onclick="event.stopPropagation(); swapModalMedia(-1)" aria-label="Media Sebelumnya"
+                                class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#3D3E40] shadow flex items-center justify-center">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); swapModalMedia(1)" aria-label="Media Berikutnya"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#3D3E40] shadow flex items-center justify-center">
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                            <div class="mt-2.5 flex items-center justify-center gap-1.5">
+                                ${modalMediaItems.map((_, idx) => `
+                                    <button type="button" onclick="event.stopPropagation(); modalMediaIndex = ${idx}; renderModalMediaGallery();"
+                                        class="h-2 rounded-full transition-all ${idx === modalMediaIndex ? 'w-6 bg-[#E1253E]' : 'w-2 bg-slate-300'}"></button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                lucide.createIcons();
+            }
+        }
+
+        function swapModalMedia(delta) {
+            if (modalMediaItems.length <= 1) return;
+            modalMediaIndex = (modalMediaIndex + delta + modalMediaItems.length) % modalMediaItems.length;
+            renderModalMediaGallery();
+        }
+
+        function openPortfolioModal(id) {
+            const item = defaultPortfolioData.find(p => p.id === id);
+            if (!item || !modal) return;
+
+            document.getElementById('modal-badge').className = `inline-block px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider mb-3 ${item.badgeClass}`;
+            document.getElementById('modal-badge').textContent = item.categoryLabel;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-client').textContent = `Klien: ${item.client} — Dikerjakan oleh ${item.deliveredBy}`;
             document.getElementById('modal-metric').textContent = item.metric;
             document.getElementById('modal-challenge').textContent = item.challenge;
             document.getElementById('modal-solution').textContent = item.solution;
 
-            const tagsContainer = document.getElementById('modal-tags');
-            tagsContainer.innerHTML = (item.tags || []).map(tag => 
-                `<span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[#3D3E40] text-xs font-semibold">${tag}</span>`
-            ).join('');
+            const tagsEl = document.getElementById('modal-tags');
+            tagsEl.innerHTML = (item.tags || []).map(tag => `
+                <span class="px-3 py-1 rounded-lg bg-slate-100 text-[#3D3E40] text-xs font-semibold">${tag}</span>
+            `).join('');
+
+            const visualWrap = document.getElementById('modal-visual-wrap');
+            const visualContent = document.getElementById('modal-visual-content');
+            modalMediaItems = Array.isArray(item.mediaGallery) ? item.mediaGallery : [];
+            modalMediaIndex = 0;
+
+            if (modalMediaItems.length > 0) {
+                renderModalMediaGallery();
+            } else if (item.customVisual) {
+                visualWrap.classList.remove('hidden');
+                visualContent.innerHTML = item.customVisual;
+            } else {
+                visualWrap.classList.add('hidden');
+                visualContent.innerHTML = '';
+            }
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1429,18 +1466,25 @@
         }
 
         function closePortfolioModal() {
+            if (!modal) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             document.body.style.overflow = '';
         }
 
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closePortfolioModal();
-        });
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closePortfolioModal();
+            });
+        }
 
         document.addEventListener('keydown', (e) => {
+            if (!modal) return;
             if (e.key === 'Escape') {
                 if (!modal.classList.contains('hidden')) closePortfolioModal();
+            } else if (!modal.classList.contains('hidden') && modalMediaItems.length > 1) {
+                if (e.key === 'ArrowLeft') swapModalMedia(-1);
+                if (e.key === 'ArrowRight') swapModalMedia(1);
             }
         });
 
@@ -1505,6 +1549,11 @@
         }, { threshold: 0.12 });
 
         revealElements.forEach(el => revealObserver.observe(el));
+
+        // Initial Render
+        renderProfileAndContact();
+        renderServices();
+        renderPortfolio();
     </script>
 </body>
 </html>
