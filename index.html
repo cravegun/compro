@@ -825,7 +825,84 @@
                 challenge: 'Area pool kendaraan di Qbig Area Tangerang Selatan membutuhkan keamanan optimal saat parkir malam hari, dengan risiko bayangan gelap dan blind spot pada kamera pengawas CCTV akibat jarak tiang serta sudut sorot yang belum merata.',
                 solution: 'Melakukan kalkulasi fotometrik (lux level & beam angle) secara cermat untuk penempatan lampu penerangan berdaya tinggi dan hemat energi, sehingga menghasilkan pencahayaan maksimal yang merata tanpa blind spot pada area pengawasan CCTV terutama di malam hari.',
                 tags: ['Perhitungan Fotometrik', 'LED Pool Lighting', 'CCTV Night Visibility', 'Anti-Glare Optics', 'Qbig Tangsel'],
-                deliveredBy: 'PT. Adifa Mitra Kreasi'
+                deliveredBy: 'PT. Adifa Mitra Kreasi',
+                customVisual: `
+                    <svg viewBox="0 0 640 230" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" class="w-full h-auto block rounded-xl bg-gradient-to-b from-[#090D16] via-[#111827] to-[#1E293B]" role="img" aria-label="Visualisasi tiang lampu sorot outdoor menerangi area pool parkir kendaraan di Qbig Tangerang Selatan dengan cakupan CCTV tanpa blind spot">
+                        <defs>
+                            <radialGradient id="qbigLightBeam1" cx="50%" cy="18%" r="72%">
+                                <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.45" />
+                                <stop offset="55%" stop-color="#FDE047" stop-opacity="0.14" />
+                                <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+                            </radialGradient>
+                            <radialGradient id="qbigLightBeam2" cx="50%" cy="18%" r="72%">
+                                <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.38" />
+                                <stop offset="55%" stop-color="#6CB6D6" stop-opacity="0.12" />
+                                <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Night Sky Horizon -->
+                        <rect x="0" y="0" width="640" height="128" fill="none" />
+                        <circle cx="560" cy="30" r="10" fill="#F8FAFC" opacity="0.18" />
+
+                        <!-- Overlapping Floodlight Beams -->
+                        <polygon points="118,48 22,202 252,202" fill="url(#qbigLightBeam1)" />
+                        <polygon points="320,42 155,206 485,206" fill="url(#qbigLightBeam1)" />
+                        <polygon points="522,48 390,202 618,202" fill="url(#qbigLightBeam2)" />
+
+                        <!-- Pool / Parking Ground Surface -->
+                        <rect x="0" y="138" width="640" height="92" fill="#1E293B" />
+                        <line x1="0" y1="138" x2="640" y2="138" stroke="#475569" stroke-width="1.5" />
+                        <!-- Parking Lane Markings -->
+                        <path d="M 110 150 L 50 218 M 200 150 L 160 218 M 290 150 L 270 218 M 380 150 L 380 218 M 470 150 L 490 218 M 560 150 L 600 218" stroke="#E2E8F0" stroke-width="1.6" stroke-dasharray="8 6" opacity="0.55" />
+
+                        <!-- Parked EV / Pool Vehicles -->
+                        <g transform="translate(106, 162)">
+                            <rect x="0" y="8" width="54" height="18" rx="5" fill="#E2E8F0" />
+                            <rect x="9" y="2" width="32" height="11" rx="4" fill="#94A3B8" />
+                            <circle cx="13" cy="26" r="4.5" fill="#0F172A" />
+                            <circle cx="41" cy="26" r="4.5" fill="#0F172A" />
+                        </g>
+                        <g transform="translate(226, 168)">
+                            <rect x="0" y="9" width="62" height="20" rx="5" fill="#A4CE3A" />
+                            <rect x="11" y="2" width="36" height="12" rx="4" fill="#ECFCCB" />
+                            <circle cx="15" cy="29" r="5" fill="#0F172A" />
+                            <circle cx="47" cy="29" r="5" fill="#0F172A" />
+                        </g>
+                        <g transform="translate(358, 162)">
+                            <rect x="0" y="8" width="54" height="18" rx="5" fill="#6CB6D6" />
+                            <rect x="10" y="2" width="32" height="11" rx="4" fill="#E0F2FE" />
+                            <circle cx="13" cy="26" r="4.5" fill="#0F172A" />
+                            <circle cx="41" cy="26" r="4.5" fill="#0F172A" />
+                        </g>
+                        <g transform="translate(468, 169)">
+                            <rect x="0" y="9" width="60" height="19" rx="5" fill="#F8FAFC" />
+                            <rect x="10" y="2" width="35" height="11" rx="4" fill="#CBD5E1" />
+                            <circle cx="14" cy="28" r="4.8" fill="#0F172A" />
+                            <circle cx="46" cy="28" r="4.8" fill="#0F172A" />
+                        </g>
+
+                        <!-- Pole 1 (Left) -->
+                        <line x1="118" y1="48" x2="118" y2="148" stroke="#94A3B8" stroke-width="4" />
+                        <rect x="102" y="42" width="32" height="10" rx="2.5" fill="#FDE047" />
+
+                        <!-- Pole 2 (Center Tall Mast) -->
+                        <line x1="320" y1="40" x2="320" y2="144" stroke="#CBD5E1" stroke-width="4.5" />
+                        <rect x="296" y="34" width="48" height="11" rx="3" fill="#FEF08A" />
+
+                        <!-- Pole 3 (Right) -->
+                        <line x1="522" y1="48" x2="522" y2="148" stroke="#94A3B8" stroke-width="4" />
+                        <rect x="506" y="42" width="32" height="10" rx="2.5" fill="#BAE6FD" />
+
+                        <!-- CCTV Coverage Indicator -->
+                        <rect x="22" y="16" width="234" height="24" rx="8" fill="#0F172A" stroke="#A4CE3A" stroke-width="1.2" opacity="0.92" />
+                        <circle cx="36" cy="28" r="4" fill="#A4CE3A" />
+                        <text x="48" y="32" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">CCTV 360° • ZERO BLIND SPOT</text>
+
+                        <!-- Footer Label -->
+                        <text x="320" y="220" text-anchor="middle" fill="#E2E8F0" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Pool Kendaraan Qbig Tangerang Selatan • High-Mast LED Floodlight Coverage</text>
+                    </svg>
+                `
             },
             {
                 id: 2,
@@ -966,21 +1043,6 @@
                 ]
             },
             {
-                id: 5,
-                category: 'ads',
-                categoryLabel: 'Periklanan',
-                badgeClass: 'bg-[#E1253E]/15 text-[#E1253E]',
-                gradient: 'from-[#E1253E]/15 via-[#F8FAFC] to-white',
-                icon: 'trending-up',
-                title: 'Performance Marketing Properti Premium',
-                client: 'Graha Mandiri Properti',
-                metric: '320+ Qualified Leads / Bulan (CPL -35%)',
-                challenge: 'Biaya per prospek (CPL) terlalu tinggi sementara tingkat konversi kunjungan lokasi masih rendah.',
-                solution: 'Membangun landing page interaktif berkecepatan tinggi, integrasi WhatsApp CRM otomatis, dan optimasi Google Search & Display Ads.',
-                tags: ['Google Ads', 'Landing Page CRO', 'WhatsApp CRM', 'Analytics'],
-                deliveredBy: 'PT. Adifa Mitra Kreasi'
-            },
-            {
                 id: 6,
                 category: 'ads',
                 categoryLabel: 'Periklanan',
@@ -1075,22 +1137,70 @@
                 challenge: 'Pengelolaan keamanan fisik, infrastruktur jaringan dengan teknologi wireless di rumah pribadi dioptimalkan sebagai sarana pengawasan dan keamanan aset pribadi yang bisa dimonitor 24/7 secara real-time menggunakan mobile phone.',
                 solution: 'Membangun jaringan wireless rumah yang stabil dengan mesh/AP terarah, instalasi kamera CCTV night-vision pada titik rawan, perekaman DVR lokal berkapasitas besar, serta akses P2P/VPN terenkripsi untuk pemantauan langsung dari smartphone.',
                 tags: ['CCTV Wireless', 'DVR Recorder', 'Mobile Monitoring 24/7', 'Home Mesh Wi-Fi', 'Night Vision'],
-                deliveredBy: 'PT. Adifa Mitra Kreasi'
-            },
-            {
-                id: 9,
-                category: 'infrastructure',
-                categoryLabel: 'Pembangunan infrastruktur',
-                badgeClass: 'bg-[#E1253E]/15 text-[#E1253E]',
-                gradient: 'from-[#E1253E]/15 via-[#6CB6D6]/15 to-white',
-                icon: 'monitor-play',
-                title: 'Instalasi Infrastruktur Videotron & Reklame Luar Ruang Terpadu',
-                client: 'PT Mega Trans Nusantara',
-                metric: '6 Titik LED Outdoor Aktif & Uptime Tayang 99.8%',
-                challenge: 'Konstruksi rangka reklame luar ruang sebelumnya belum terintegrasi dengan sistem kendali konten jarak jauh serta pemantauan daya dan cuaca.',
-                solution: 'Membangun struktur baja outdoor bersertifikasi, panel LED outdoor ber-kecerahan tinggi, link fiber optik ke control room, serta sistem manajemen jadwal tayang terpusat.',
-                tags: ['Outdoor LED Videotron', 'Konstruksi Reklame', 'Fiber Link Control', 'CMS Jadwal Tayang', 'Sensor Cuaca & Daya'],
-                deliveredBy: 'PT. Adifa Mitra Kreasi'
+                deliveredBy: 'PT. Adifa Mitra Kreasi',
+                customVisual: `
+                    <svg viewBox="0 0 640 230" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" class="w-full h-auto block rounded-xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#334155]" role="img" aria-label="Ilustrasi infrastruktur CCTV dan DVR rumah dengan beberapa IP camera, unit DVR, dan aplikasi mobile">
+                        <!-- Wireless Signal Arcs -->
+                        <path d="M 118 76 Q 175 56 226 112" fill="none" stroke="#6CB6D6" stroke-width="2" stroke-dasharray="5 4" />
+                        <path d="M 468 78 Q 412 58 364 112" fill="none" stroke="#A4CE3A" stroke-width="2" stroke-dasharray="5 4" />
+                        <path d="M 134 156 Q 190 156 226 136" fill="none" stroke="#E1253E" stroke-width="2" stroke-dasharray="5 4" />
+                        <path d="M 366 136 L 474 136" fill="none" stroke="#6CB6D6" stroke-width="2.5" />
+
+                        <!-- IP Camera 1 (Depan / Teras) -->
+                        <g transform="translate(38, 44)">
+                            <rect x="0" y="0" width="108" height="54" rx="10" fill="#1E293B" stroke="#6CB6D6" stroke-width="1.5" />
+                            <rect x="12" y="16" width="44" height="22" rx="5" fill="#E2E8F0" />
+                            <circle cx="62" cy="27" r="8" fill="#0F172A" stroke="#E1253E" stroke-width="2" />
+                            <circle cx="84" cy="27" r="3.5" fill="#A4CE3A" />
+                            <text x="54" y="69" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">IP CAM 01 • Teras</text>
+                        </g>
+
+                        <!-- IP Camera 2 (Garasi / Samping) -->
+                        <g transform="translate(38, 134)">
+                            <rect x="0" y="0" width="108" height="54" rx="10" fill="#1E293B" stroke="#A4CE3A" stroke-width="1.5" />
+                            <rect x="12" y="16" width="44" height="22" rx="5" fill="#E2E8F0" />
+                            <circle cx="62" cy="27" r="8" fill="#0F172A" stroke="#E1253E" stroke-width="2" />
+                            <circle cx="84" cy="27" r="3.5" fill="#A4CE3A" />
+                            <text x="54" y="69" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">IP CAM 02 • Garasi</text>
+                        </g>
+
+                        <!-- IP Camera 3 (Halaman Belakang) -->
+                        <g transform="translate(466, 44)">
+                            <rect x="0" y="0" width="112" height="54" rx="10" fill="#1E293B" stroke="#E1253E" stroke-width="1.5" />
+                            <rect x="14" y="16" width="44" height="22" rx="5" fill="#E2E8F0" />
+                            <circle cx="64" cy="27" r="8" fill="#0F172A" stroke="#6CB6D6" stroke-width="2" />
+                            <circle cx="88" cy="27" r="3.5" fill="#A4CE3A" />
+                            <text x="56" y="69" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">IP CAM 03 • Taman</text>
+                        </g>
+
+                        <!-- Center House + DVR Unit -->
+                        <g transform="translate(216, 48)">
+                            <!-- Roof -->
+                            <polygon points="0,42 74,4 148,42" fill="#E1253E" opacity="0.9" />
+                            <!-- House Body -->
+                            <rect x="14" y="42" width="120" height="86" rx="8" fill="#FFFFFF" stroke="#3D3E40" stroke-width="2" />
+                            <!-- DVR Box inside -->
+                            <rect x="28" y="62" width="92" height="44" rx="6" fill="#0F172A" stroke="#6CB6D6" stroke-width="1.5" />
+                            <text x="74" y="80" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">DVR / NVR 24/7</text>
+                            <circle cx="42" cy="96" r="3.5" fill="#A4CE3A" />
+                            <text x="82" y="99" text-anchor="middle" fill="#94A3B8" font-size="8" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">HDD 30+ Hari</text>
+                            <text x="74" y="148" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Rumah &amp; DVR Lokal</text>
+                        </g>
+
+                        <!-- Mobile App Mockup -->
+                        <g transform="translate(476, 114)">
+                            <rect x="0" y="0" width="96" height="104" rx="14" fill="#0F172A" stroke="#E2E8F0" stroke-width="2" />
+                            <rect x="8" y="12" width="80" height="68" rx="6" fill="#1E293B" />
+                            <!-- 2x2 Mini Feeds -->
+                            <rect x="12" y="16" width="34" height="27" rx="3" fill="#334155" />
+                            <rect x="50" y="16" width="34" height="27" rx="3" fill="#334155" />
+                            <rect x="12" y="48" width="34" height="27" rx="3" fill="#334155" />
+                            <rect x="50" y="48" width="34" height="27" rx="3" fill="#E1253E" opacity="0.35" />
+                            <circle cx="19" cy="23" r="2.5" fill="#A4CE3A" />
+                            <text x="48" y="95" text-anchor="middle" fill="#A4CE3A" font-size="8.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">MOBILE APP LIVE</text>
+                        </g>
+                    </svg>
+                `
             },
             {
                 id: 10,
@@ -1105,7 +1215,81 @@
                 challenge: 'Pembangunan kantor baru tetapi menggunakan active device lama yang di re-konfigurasi ulang menyesuaikan environment yang baru, sehingga berisiko konflik VLAN, penurunan throughput Wi-Fi, dan ketidakcocokan topologi jaringan.',
                 solution: 'Melaksanakan penarikan data cabling terstruktur (Cat6A) beserta sertifikasi jalur, audit kesehatan perangkat eksisting, re-konfigurasi VLAN/routing pada router lama, serta penempatan access point Wi-Fi baru yang dioptimasi sesuai denah kantor.',
                 tags: ['Data Cabling Cat6A', 'Wi-Fi Site Survey', 'Router Re-Config', 'VLAN Segmentation', 'Network Audit'],
-                deliveredBy: 'PT. Adifa Mitra Kreasi'
+                deliveredBy: 'PT. Adifa Mitra Kreasi',
+                customVisual: `
+                    <svg viewBox="0 0 640 245" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" class="w-full h-auto block rounded-xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#334155]" role="img" aria-label="Skema jaringan lengkap meliputi Router ISP, Firewall, Router Gateway, Switch, dan beberapa unit Access Point">
+                        <!-- Connection Lines: ISP -> Firewall -> Gateway -> Switch -->
+                        <line x1="126" y1="84" x2="162" y2="84" stroke="#6CB6D6" stroke-width="2.5" />
+                        <line x1="268" y1="84" x2="304" y2="84" stroke="#E1253E" stroke-width="2.5" />
+                        <line x1="418" y1="84" x2="454" y2="84" stroke="#A4CE3A" stroke-width="2.5" />
+
+                        <!-- Trunk Line from Switch to Access Points -->
+                        <line x1="532" y1="122" x2="532" y2="148" stroke="#6CB6D6" stroke-width="2.2" />
+                        <line x1="124" y1="148" x2="532" y2="148" stroke="#6CB6D6" stroke-width="2.2" stroke-dasharray="6 4" />
+                        <line x1="124" y1="148" x2="124" y2="166" stroke="#A4CE3A" stroke-width="2" />
+                        <line x1="328" y1="148" x2="328" y2="166" stroke="#A4CE3A" stroke-width="2" />
+                        <line x1="532" y1="148" x2="532" y2="166" stroke="#A4CE3A" stroke-width="2" />
+
+                        <!-- Node 1: Router ISP -->
+                        <g transform="translate(22, 48)">
+                            <rect x="0" y="0" width="104" height="72" rx="10" fill="#1E293B" stroke="#6CB6D6" stroke-width="1.6" />
+                            <text x="52" y="28" text-anchor="middle" fill="#6CB6D6" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ROUTER ISP</text>
+                            <text x="52" y="45" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">WAN Uplink</text>
+                            <text x="52" y="60" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">Fiber / Static IP</text>
+                        </g>
+
+                        <!-- Node 2: Firewall -->
+                        <g transform="translate(162, 48)">
+                            <rect x="0" y="0" width="106" height="72" rx="10" fill="#1E293B" stroke="#E1253E" stroke-width="1.8" />
+                            <text x="53" y="28" text-anchor="middle" fill="#E1253E" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">FIREWALL</text>
+                            <text x="53" y="45" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">UTM / IPS</text>
+                            <text x="53" y="60" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">NAT &amp; Policy</text>
+                        </g>
+
+                        <!-- Node 3: Router Gateway (Re-Config) -->
+                        <g transform="translate(304, 48)">
+                            <rect x="0" y="0" width="114" height="72" rx="10" fill="#1E293B" stroke="#A4CE3A" stroke-width="1.8" />
+                            <text x="57" y="26" text-anchor="middle" fill="#A4CE3A" font-size="9" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ROUTER GATEWAY</text>
+                            <text x="57" y="43" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">VLAN &amp; DHCP</text>
+                            <text x="57" y="59" text-anchor="middle" fill="#CBD5E1" font-size="8.2" font-family="Plus Jakarta Sans, sans-serif">Re-Config Device</text>
+                        </g>
+
+                        <!-- Node 4: Switch -->
+                        <g transform="translate(454, 48)">
+                            <rect x="0" y="0" width="156" height="72" rx="10" fill="#0F172A" stroke="#6CB6D6" stroke-width="1.8" />
+                            <text x="78" y="26" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">CORE / PoE SWITCH</text>
+                            <rect x="16" y="36" width="124" height="10" rx="3" fill="#1E293B" />
+                            <circle cx="28" cy="41" r="2.2" fill="#A4CE3A" />
+                            <circle cx="40" cy="41" r="2.2" fill="#A4CE3A" />
+                            <circle cx="52" cy="41" r="2.2" fill="#6CB6D6" />
+                            <circle cx="64" cy="41" r="2.2" fill="#A4CE3A" />
+                            <text x="78" y="61" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">Cat6A Structured Cabling</text>
+                        </g>
+
+                        <!-- AP 1 -->
+                        <g transform="translate(64, 166)">
+                            <rect x="0" y="0" width="120" height="52" rx="10" fill="#1E293B" stroke="#A4CE3A" stroke-width="1.4" />
+                            <text x="60" y="22" text-anchor="middle" fill="#A4CE3A" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ACCESS POINT 01</text>
+                            <text x="60" y="39" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="Plus Jakarta Sans, sans-serif">Lobby &amp; Resepsionis</text>
+                        </g>
+
+                        <!-- AP 2 -->
+                        <g transform="translate(268, 166)">
+                            <rect x="0" y="0" width="120" height="52" rx="10" fill="#1E293B" stroke="#A4CE3A" stroke-width="1.4" />
+                            <text x="60" y="22" text-anchor="middle" fill="#A4CE3A" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ACCESS POINT 02</text>
+                            <text x="60" y="39" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="Plus Jakarta Sans, sans-serif">Ruang Kerja Utama</text>
+                        </g>
+
+                        <!-- AP 3 -->
+                        <g transform="translate(472, 166)">
+                            <rect x="0" y="0" width="120" height="52" rx="10" fill="#1E293B" stroke="#A4CE3A" stroke-width="1.4" />
+                            <text x="60" y="22" text-anchor="middle" fill="#A4CE3A" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ACCESS POINT 03</text>
+                            <text x="60" y="39" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="Plus Jakarta Sans, sans-serif">Meeting &amp; Direksi</text>
+                        </g>
+
+                        <text x="320" y="235" text-anchor="middle" fill="#CBD5E1" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">PT Teknologi Struktur Berantai • Topologi Kantor Baru &amp; Re-Konfigurasi Perangkat</text>
+                    </svg>
+                `
             },
             {
                 id: 11,
