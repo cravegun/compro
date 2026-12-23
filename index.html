@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PT. Adifa Mitra Kreasi (ADIFA) — INTEGRATED SYSTEM - ONE SOLUTION | IT & Periklanan</title>
     
-    <!-- Google Fonts: Plus Jakarta Sans -->A
+    <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -559,17 +559,6 @@
                         <p class="leading-relaxed"><strong class="text-[#3D3E40]">Alamat:</strong> <span id="footer-address">MRC Kota Bekasi</span></p>
                         <p><strong class="text-[#3D3E40]">Email:</strong> <a id="footer-email-link" href="mailto:marketing@adifa.web.id" class="hover:text-[#E1253E] transition-colors">marketing@adifa.web.id</a></p>
                     </div>
-                    <p class="text-xs text-slate-600 mb-3 leading-relaxed">Dapatkan wawasan sistem terintegrasi dan strategi periklanan langsung ke email Anda.</p>
-                    <form id="newsletter-form" class="space-y-2.5">
-                        <div class="flex gap-2">
-                            <input type="email" id="newsletter-email" required placeholder="Email Anda..."
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-300 text-[#3D3E40] placeholder-slate-400 text-xs focus:outline-none focus:border-[#E1253E]">
-                            <button type="submit" aria-label="Berlangganan" class="px-4 py-2.5 rounded-xl bg-[#E1253E] hover:bg-[#DC2626] text-white text-xs font-semibold transition-colors shrink-0">
-                                Daftar
-                            </button>
-                        </div>
-                        <p id="newsletter-msg" class="text-xs hidden"></p>
-                    </form>
                 </div>
             </div>
 
@@ -1563,20 +1552,6 @@
             } else if (!modal.classList.contains('hidden') && modalMediaItems.length > 1) {
                 if (e.key === 'ArrowLeft') swapModalMedia(-1);
                 if (e.key === 'ArrowRight') swapModalMedia(1);
-            }
-        });
-
-        // 5. Newsletter Form
-        const newsletterForm = document.getElementById('newsletter-form');
-        const newsletterMsg = document.getElementById('newsletter-msg');
-
-        newsletterForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const emailInput = document.getElementById('newsletter-email');
-            if (emailInput.value.trim()) {
-                newsletterMsg.textContent = 'Berhasil berlangganan! Terima kasih.';
-                newsletterMsg.className = 'text-xs font-semibold text-[#698B14] mt-1 block';
-                emailInput.value = '';
             }
         });
 
